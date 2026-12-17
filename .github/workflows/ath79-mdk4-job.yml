@@ -39,7 +39,7 @@ jobs:
         working-directory: sdk
         run: |
           ./scripts/feeds update -a
-          ./scripts/feeds install libnl-core libnl-genl libpcap
+          ./scripts/feeds install libnl libpcap
           mkdir -p package/mdk4
           cat << 'EOF' > package/mdk4/Makefile
           include $(TOPDIR)/rules.mk
@@ -88,9 +88,8 @@ jobs:
         working-directory: sdk
         run: |
           make defconfig
-          make package/libnl-core/compile V=s
-          make package/libnl-genl/compile V=s
-          make package/libpcap/compile V=s
+          echo "CONFIG_PACKAGE_mdk4=m" >> .config
+          make defconfig
           make package/mdk4/compile V=s
 
       - name: Collect APK package
